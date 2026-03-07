@@ -1,0 +1,154 @@
+/* Configurações Gerais do Corpo */
+body {
+    background-color: black;
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column; /* Alinha o título H1 acima do catálogo */
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 80px; /* Espaço para não cobrir o botão voltar */
+}
+
+/* Container do Catálogo - Alinhamento Horizontal */
+.catalogo {
+    display: flex;
+    flex-direction: row;  /* Coloca os itens lado a lado */
+    flex-wrap: wrap;      /* Permite quebra de linha em telas menores */
+    justify-content: center;
+    gap: 20px;            /* Espaço entre os cards */
+    margin-top: 40px;
+    width: 100%;
+    padding: 20px;
+}
+
+/* Estilização de cada Card/Item */
+.item {
+    width: 250px;
+    height: 300px;        /* Aumentei levemente a altura para acomodar melhor imagens verticais */
+    background-color: #1a1a1a; /* Fundo escuro para caso a imagem tenha bordas */
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    color: black;
+    
+    /* CONFIGURAÇÃO DE IMAGEM SEM CORTES */
+    background-size: contain;   /* Garante que a imagem apareça INTEIRA */
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #333;
+}
+
+.item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(234, 241, 130, 0.3);
+}
+
+/* Cabeçalho do Item (Título sobre a imagem) */
+.item-header {
+    padding: 10px;
+    background-color: rgba(234, 241, 130, 0.9);
+    font-weight: bold;
+    text-align: center;
+    font-size: 0.9em;
+    position: absolute;
+    bottom: 0; /* Título fixado na base do card */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Botão de Regras/Geral */
+#regras-btn {
+    position: relative;
+    width: 180px;
+    height: 50px;
+    margin-bottom: 20px;
+    background-color: rgb(234, 241, 130);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#regras-btn .item-header {
+    position: static;
+    background: none;
+}
+
+/* Botão Voltar */
+.voltar-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    padding: 10px 20px;
+    background-color: rgb(234, 241, 130);
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 100;
+    transition: background 0.3s;
+}
+
+.voltar-btn:hover {
+    background-color: #e6d15a;
+}
+
+/* Overlay / Popup */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    color: black;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.close-icon {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    cursor: pointer;
+    font-size: 2em;
+    line-height: 1;
+}
+
+#overlay-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* Responsividade para Celulares */
+@media (max-width: 600px) {
+    .catalogo {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .item {
+        width: 85%;
+        height: 250px;
+    }
+}
